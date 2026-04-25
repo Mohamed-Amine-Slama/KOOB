@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KOOB | A whole world in one cup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="koob.js" defer></script>
+</head>
+<body>
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- FILM GRAIN -->
+  <canvas id="grain-canvas" style="position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0.035;mix-blend-mode:overlay;"></canvas>
+
+
+  <!-- BACKGROUND VIDEOS -->
+  <video id="video-bg-1" class="bg-video"></video>
+  <video id="video-bg-2" class="bg-video"></video>
+  <video id="video-bg-3" class="bg-video"></video>
+  <video id="video-bg-4" class="bg-video"></video>
+
+  <!-- OVERLAYS -->
+  <div id="crossfade-overlay"></div>
+  <div id="flash-white"></div>
+  <div id="spill-flash"></div>
+
+  <!-- SCROLL CONTAINER -->
+  <div id="scroll-container">
+
+    <!-- S00 LOAD -->
+    <section id="s00-load">
+      <div id="load-inner">
+
+        <div id="koob-load-wordmark">
+          <span class="load-letter" style="--i:0">K</span>
+          <span class="load-letter" style="--i:1">O</span>
+          <span class="load-letter" style="--i:2">O</span>
+          <span class="load-letter" style="--i:3">B</span>
+        </div>
+
+        <svg id="crack-svg" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet">
+          <path class="crack" d="M500,150 L380,60  L340,20"  style="--cd:1.5s"/>
+          <path class="crack" d="M500,150 L640,55  L690,-10" style="--cd:1.65s"/>
+          <path class="crack" d="M500,150 L200,155 L140,148" style="--cd:1.75s"/>
+          <path class="crack" d="M500,150 L760,165 L840,158" style="--cd:1.7s"/>
+          <path class="crack" d="M500,150 L460,240 L440,290" style="--cd:1.8s"/>
+          <path class="crack" d="M500,150 L545,235 L565,285" style="--cd:1.85s"/>
+          <path class="crack" d="M500,150 L290,90"           style="--cd:1.9s"/>
+          <path class="crack" d="M500,150 L680,80"           style="--cd:1.95s"/>
+        </svg>
+
+        <p id="load-hint">scroll to pour</p>
+        <p id="load-sub-hint" style="font-family: var(--f-body); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 400; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 0.5rem; text-align: center; animation: hint-pulse 2s ease 2s infinite alternate;">scroll slowly and enjoy the experience</p>
+
+      </div>
+    </section>
+
+    <section id="s01-hero">
+      <div class="section-content">
+
+        <!-- Top-left: session counter / live feel -->
+        <div class="pin-top-left" id="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Since 2019 · Tunis, TN</span>
+        </div>
+
+        <!-- Bottom-left: main tagline -->
+        <div class="pin-bottom-left" id="hero-tagline">
+          <p class="tagline-line"><span class="line-inner">A whole world</span></p>
+          <p class="tagline-line"><span class="line-inner serif italic">lives</span></p>
+          <p class="tagline-line"><span class="line-inner">in one cup.</span></p>
+        </div>
+
+        <!-- Bottom-right: scroll cue -->
+        <div class="pin-bottom-right" id="scroll-hint">
+          <span class="hint-bar"></span>
+          <span class="hint-label">POUR</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- S02 COLLAPSE -->
+    <section id="s02-collapse">
+      <div class="section-content">
+
+        <!-- Rolling counter — bottom left -->
+        <div class="pin-bottom-left" id="ritual-counter">
+          <span id="ritual-pct">00</span><span class="pct-sym">%</span>
+          <span class="pct-label">extraction</span>
+        </div>
+
+        <!-- Giant words — right-pinned -->
+        <div class="pin-right ritual-word" id="rw-pressure"
+             style="top: 50%; transform: translateY(-50%);">
+          <span class="word-inner">Pressure.</span>
+        </div>
+        <div class="pin-right ritual-word" id="rw-heat"
+             style="top: 50%; transform: translateY(-50%);">
+          <span class="word-inner">Heat.</span>
+        </div>
+        <div class="pin-right ritual-word word-coda" id="rw-seven"
+             style="top: 50%; transform: translateY(-50%);">
+          <span class="word-inner">Seven seconds<br>of perfection.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- S03 BREW -->
+    <section id="s03-brew">
+      <div class="section-content">
+
+        <!-- Left Rail: Year Block -->
+        <div class="pin-left brew-year-block">
+          <span class="founded-label" id="brew-label">EST.</span>
+          <strong class="founded-year" id="brew-year">2019</strong>
+          <div class="year-ghost" aria-hidden="true">2019</div>
+        </div>
+
+        <!-- Right Rail: Manifesto -->
+        <div class="pin-right brew-manifesto">
+          <p class="brew-body" id="brew-body">
+            Not a café.<br>
+            A <em class="serif">conviction.</em>
+          </p>
+          <p class="brew-sub" id="brew-sub">
+            Born in Tunis. Grown in cups.<br>
+            Fueled by chaos, kept by craft.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- S04 SLIDE -->
+    <section id="s04-slide">
+      <div class="section-content menu-list pin-left">
+        <div class="menu-item" id="menu-1">
+          <span class="menu-number">01</span>
+          <div class="menu-body">
+            <h3 class="menu-name">Espresso</h3>
+            <p class="menu-desc">Dark. Honest.<br><em class="serif">Unapologetically loud.</em></p>
+          </div>
+          <span class="menu-tag">SIGNATURE</span>
+        </div>
+        <div class="menu-item" id="menu-2">
+          <span class="menu-number">02</span>
+          <div class="menu-body">
+            <h3 class="menu-name">Filter</h3>
+            <p class="menu-desc">Time slowed down<br><em class="serif">into one perfect cup.</em></p>
+          </div>
+          <span class="menu-tag">SLOW</span>
+        </div>
+        <div class="menu-item" id="menu-3">
+          <span class="menu-number">03</span>
+          <div class="menu-body">
+            <h3 class="menu-name">Cold Brew</h3>
+            <p class="menu-desc">Twenty-four hours<br><em class="serif">of patient darkness.</em></p>
+          </div>
+          <span class="menu-tag">24H</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S05 SPILL -->
+    <section id="s05-spill">
+      <div class="section-content centered">
+        <p id="spill-word" style="font-family: var(--f-display); font-size: clamp(5rem, 18vw, 14rem); font-weight: 900; color: #3D1E0A; mix-blend-mode: multiply; letter-spacing: -0.03em;">KOOB</p>
+      </div>
+    </section>
+
+    <!-- S06 PUDDLE (FOOTER) -->
+    <section id="s06-puddle">
+      <div class="section-content puddle-layout" style="pointer-events: auto;">
+        
+        <!-- Left Rail: Editorial -->
+        <div class="pin-left puddle-left">
+          <div class="ring-stain" aria-hidden="true"></div>
+          <div id="koob-stain">KOOB</div>
+          <p class="puddle-line" id="puddle-editorial">
+            We make one thing.<br>
+            We make it every day.<br>
+            <em class="serif">We make it for you.</em>
+          </p>
+        </div>
+
+        <!-- Right Rail: Info & CTA -->
+        <div class="pin-bottom-right puddle-right" id="puddle-card">
+          <div class="puddle-info">
+            <div class="info-block">
+              <span class="info-label">WHERE</span>
+              <span class="info-value">12 Rue des Cafés, Tunis</span>
+            </div>
+            <div class="info-block">
+              <span class="info-label">WHEN</span>
+              <span class="info-value">Mon–Fri 7–20<br>Sat–Sun 8–21</span>
+            </div>
+          </div>
+
+          <a href="#reserve" class="cta-btn" id="puddle-cta">
+            <span class="cta-text">Pour me a cup</span>
+            <span class="cta-arrow">→</span>
+          </a>
+
+          <footer class="puddle-footer">
+            <span>© KOOB 2026</span>
+            <div class="footer-links">
+              <a href="#">Instagram</a>
+              <a href="#">Menu PDF</a>
+            </div>
+          </footer>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
